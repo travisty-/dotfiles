@@ -14,6 +14,7 @@
       file
       fzf
       gum
+      hyperfine
       jq
       rclone
       ripgrep
