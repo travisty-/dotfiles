@@ -95,6 +95,7 @@
         ".vaults"
         "Source"
       ];
+      home.files = [".config/adventofcode.session"];
     };
   };
 
