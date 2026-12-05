@@ -177,7 +177,7 @@ It wraps every regular file under `scripts/` with `pkgs.writeShellScriptBin` and
 It hardcodes `./scripts` precisely because it's colocated: a path default in a shared `flake.lib` helper would resolve relative to the helper's own file, not the caller's.
 Drop a new file in `scripts/`, reference its bin path; no further Nix wiring needed.
 
-**Colocated assets** ship next to their feature module: `programs/mpv/` holds the module plus its config files, and `desktops/noctalia/palettes/monochrome.json` is the palette `settings.nix` hands to `programs.noctalia.customPalettes`.
+**Colocated assets** ship next to their feature module: `programs/mpv/` holds the module plus its subtitle fonts, and `desktops/noctalia/palettes/monochrome.json` is the palette `settings.nix` hands to `programs.noctalia.customPalettes`.
 
 **Noctalia settings are sparse** (`desktops/noctalia/settings.nix`): the declaration carries only deltas from upstream defaults and lands in `~/.config/noctalia/config.toml`, which the Home Manager module validates at build time.
 GUI changes are written to a separate overrides file, `~/.local/state/noctalia/settings.toml`; `noctalia config export merged` prints the merged result.
