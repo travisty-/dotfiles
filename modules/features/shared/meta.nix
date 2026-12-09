@@ -22,17 +22,17 @@ in {
         description = "The user's email address.";
       };
 
+      ageKeyCommand = mkOption {
+        type = types.str;
+        example = "op read op://<vault>/<reference>/private_key";
+        description = "A command that returns the user's age private key; SOPS uses it to decrypt secrets.";
+      };
+
       signingKey = mkOption {
         type = types.nullOr types.str;
         example = "ssh-ed25519 AAAA...";
         description = "The user's SSH public key to (optionally) enable commit signing.";
         default = null;
-      };
-
-      sshKeyCommand = mkOption {
-        type = types.str;
-        example = "op read op://<vault>/<reference>/private_key?ssh-format=openssh";
-        description = "A command that returns the user's SSH private key; SOPS uses it to decrypt secrets.";
       };
 
       username = mkOption {

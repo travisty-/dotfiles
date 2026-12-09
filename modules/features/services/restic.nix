@@ -60,6 +60,7 @@
         ++ lib.optionals persistent [
           "/persist/etc/ssh"
           "/persist/var/lib/docker"
+          "/persist/var/lib/sops-nix"
           "/persist/var/lib/systemd/coredump"
         ]
         ++ [

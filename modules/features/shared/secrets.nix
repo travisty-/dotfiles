@@ -4,15 +4,15 @@
     lib,
     ...
   }: let
-    inherit (config.meta.user) sshKeyCommand;
+    inherit (config.meta.user) ageKeyCommand;
   in {
     imports = [inputs.sops-nix.homeManagerModules.sops];
-    home.sessionVariables.SOPS_AGE_SSH_PRIVATE_KEY_CMD = sshKeyCommand;
+    home.sessionVariables.SOPS_AGE_KEY_CMD = ageKeyCommand;
 
     sops = {
-      age.sshKeyCmd = sshKeyCommand;
       defaultSopsFile = ../../../secrets/secrets.enc.yaml;
       environment.PATH = lib.mkForce "/run/wrappers/bin"; # op read
+      environment.SOPS_AGE_KEY_CMD = ageKeyCommand;
     };
 
     # Upstream defines the unit only while sops.secrets is non-empty.
@@ -32,8 +32,9 @@
     imports = [inputs.sops-nix.nixosModules.sops];
 
     sops = {
-      # System activation runs in initrd before the host keys are linked, so the key is read from its persistent path.
-      age.sshKeyFile = lib.optionalString (config.preservation.enable or false) "/persist" + "/etc/ssh/ssh_host_ed25519_key";
+      # System activation runs in initrd before persisted paths are mounted, so the key is read from its persistent path.
+      age.keyFile = lib.optionalString (config.preservation.enable or false) "/persist" + "/var/lib/sops-nix/age.key";
+      age.sshKeyPaths = [];
       defaultSopsFile = ../../../secrets/secrets.enc.yaml;
       gnupg.sshKeyPaths = [];
     };
