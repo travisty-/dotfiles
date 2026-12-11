@@ -35,6 +35,7 @@
           {
             adaptive-tab-bar-colour = "ATBC@EasonWong";
             dark-reader = "addon@darkreader.org";
+            feedbin = "support@feedbin.com";
             kagi-search = "search@kagi.com";
             load-reddit-images-directly = "{4c421bb7-c1de-4dc6-80c7-ce8625e34d24}";
             multi-account-containers = "@testpilot-containers";
