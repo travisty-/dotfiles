@@ -32,6 +32,7 @@
     imports = [inputs.sops-nix.nixosModules.sops];
 
     sops = {
+      age.generateKey = true;
       # System activation runs in initrd before persisted paths are mounted, so the key is read from its persistent path.
       age.keyFile = lib.optionalString (config.preservation.enable or false) "/persist" + "/var/lib/sops-nix/age.key";
       defaultSopsFile = ../../../secrets/secrets.enc.yaml;
