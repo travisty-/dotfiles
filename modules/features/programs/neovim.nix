@@ -52,9 +52,9 @@
     # Workaround to rename Neovim's default "wrapper" desktop entry.
     # https://discourse.nixos.org/t/make-neovim-wrapper-desktop-optional
     home.packages = [
-      (lib.hiPrio (pkgs.runCommand "nvim.desktop" {} ''
+      (lib.hiPrio (pkgs.runCommand "org.neovim.nvim.desktop" {} ''
         mkdir -p $out/share/applications
-        substitute ${final}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
+        substitute ${final}/share/applications/org.neovim.nvim.desktop $out/share/applications/org.neovim.nvim.desktop \
           --replace-fail "Name=Neovim wrapper" "Name=Neovim"
       ''))
     ];
