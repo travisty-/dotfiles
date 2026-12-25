@@ -142,7 +142,6 @@
       workspaces = {
         "1".open-on-output = primary;
         "2".open-on-output = primary;
-        "3".open-on-output = primary;
         "scratch".open-on-output = primary;
       };
 
