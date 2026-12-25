@@ -187,6 +187,17 @@ That module always writes `/etc/firefox/policies/policies.json`, and Firefox on 
 The system-wide copy runs without policies; the Home Manager copy is first on `PATH`, and the desktop entries start `firefox` by name.
 `about:policies` lists the active set.
 
+**keyd bindings follow the focused window** (`services/keyd.nix`): the Home Manager half runs `keyd-application-mapper` as a user service, which applies the bindings of `~/.config/keyd/app.conf` while a matching window has focus and resets them when another one gets it.
+The one rule gives Steam games (`steam-app-*`) a plain Space, because the `lettermod` overload sends Space on release only, never held.
+The mapper reads the focused window from Niri over `wlr-foreign-toplevel-management` and matches lowercased class names with every other character replaced by `-`; `keyd-application-mapper -v` prints them.
+It passes each change to the daemon with `keyd bind`, which needs write access to `/var/run/keyd.socket`; keyd gives the socket to the `keyd` group, so the NixOS half creates that group and adds the main user.
+Once the group exists, keyd calls `setgid` at startup and exits when the call fails, so the unit also gets `CAP_SETGID`, which the nixpkgs module leaves out ([NixOS/nixpkgs#290161](https://github.com/NixOS/nixpkgs/issues/290161)).
+Members can bind a key to `command(...)`, which the daemon runs as root, and keyd's man page says to treat the group like `wheel`.
+The main user gains nothing by it: `wheel` is a Nix trusted user here (`shared/settings.nix`), which Nix documents as equivalent to root access.
+The mapper runs under the user's systemd manager and ignores a failed `keyd bind`, so a change of membership needs a reboot, and `journalctl --user --unit keyd-application-mapper` shows whether the socket opened.
+It reloads `app.conf` only when the file's modification time changes, which a store path's never does, so a new rule needs `systemctl --user restart keyd-application-mapper`.
+Bindings change on window events only, so a keyd restart while a game has focus leaves the game with the overload until focus moves away and back.
+
 **Modules with custom options** (`gtk.nix`, `jetbrains/`, `niri/options.nix`): Declare options under the `internal` namespace to avoid collisions with upstream (e.g., `options.internal.programs.gtk.bookmarks`).
 Values are set in user/host definitions.
 

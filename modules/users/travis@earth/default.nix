@@ -15,6 +15,7 @@
         _1password
         firefox
         gpg
+        keyd
         loupe
         matrix
         meld
