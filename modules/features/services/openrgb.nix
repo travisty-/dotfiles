@@ -1,7 +1,13 @@
 {
-  flake.modules.nixos.openrgb = {pkgs, ...}: {
+  flake.modules.nixos.openrgb = {
+    lib,
+    pkgs,
+    ...
+  }: {
     services.hardware.openrgb.enable = true;
     services.hardware.openrgb.package = pkgs.openrgb-with-all-plugins;
+
+    systemd.services.openrgb.wantedBy = lib.mkForce [];
 
     internal.persistence = {
       home.directories = [

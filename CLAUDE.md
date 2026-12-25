@@ -198,6 +198,12 @@ The mapper runs under the user's systemd manager and ignores a failed `keyd bind
 It reloads `app.conf` only when the file's modification time changes, which a store path's never does, so a new rule needs `systemctl --user restart keyd-application-mapper`.
 Bindings change on window events only, so a keyd restart while a game has focus leaves the game with the overload until focus moves away and back.
 
+**`openrgb` leaves the SDK server out of boot** (`services/openrgb.nix`): the feature installs the GUI, its udev rules and the I2C kernel modules, and `systemctl start openrgb` starts the server by hand.
+OpenRGB probes all hardware on every run, and two instances that probe at the same moment can both segfault.
+The `disable-rgb` oneshot (`hardware/disable-rgb.nix`) is such an instance at boot, after resume, and on every switch (a switch starts `multi-user.target` again), and a crash there fails the switch.
+A switch restarts a running server whenever the `openrgb` package changes, in the same batch as the oneshot.
+The oneshot covers the GPU only: its LEDs reset at boot and on resume, while the DIMMs and the motherboard keep the state saved to them from Windows.
+
 **Modules with custom options** (`gtk.nix`, `jetbrains/`, `niri/options.nix`): Declare options under the `internal` namespace to avoid collisions with upstream (e.g., `options.internal.programs.gtk.bookmarks`).
 Values are set in user/host definitions.
 
