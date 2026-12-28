@@ -9,7 +9,10 @@
     inherit (config.users.users.${username}) home;
     persistent = config.preservation.enable or false;
     root = "${lib.optionalString persistent "/persist"}${home}";
-    mkAnchored = map (path: "${root}/${path}");
+    mkAnchored = map (path:
+      if lib.hasPrefix "!" path
+      then "!${root}/${lib.removePrefix "!" path}"
+      else "${root}/${path}");
     bucket = "restic-backups-4b1d";
     region = "us-west-004";
   in {
@@ -42,6 +45,8 @@
           ".config/heroic/tools"
           ".config/mozilla/firefox/*/storage"
           ".local/share/JetBrains"
+          ".local/share/RustyPathOfBuilding*/*"
+          "!.local/share/RustyPathOfBuilding*/userdata"
           ".local/share/Steam"
           ".local/share/Trash"
           ".local/share/bottles"

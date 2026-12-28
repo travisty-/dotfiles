@@ -3,6 +3,7 @@
     imports = with inputs.self.modules.homeManager; [
       discord
       minecraft
+      path-of-building
       pcsx2
     ];
   };
