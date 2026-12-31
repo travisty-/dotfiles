@@ -16,6 +16,7 @@
       neovim
       nix-update
       node
+      proxyman
       python
       rumdl
       rust

@@ -42,6 +42,8 @@
       shell = pkgs.fish;
     };
 
+    security.pki.certificateFiles = [./proxyman.pem];
+
     services.pipewire.wireplumber.extraConfig.devices."monitor.alsa.rules" = [
       {
         matches = [

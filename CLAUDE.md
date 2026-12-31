@@ -210,6 +210,10 @@ The `disable-rgb` oneshot (`hardware/disable-rgb.nix`) is such an instance at bo
 A switch restarts a running server whenever the `openrgb` package changes, in the same batch as the oneshot.
 The oneshot covers the GPU only: its LEDs reset at boot and on resume, while the DIMMs and the motherboard keep the state saved to them from Windows.
 
+**Proxyman's root CA is trusted through two declarations** (`programs/proxyman.nix`, `systems/earth/default.nix`).
+Proxyman generates the CA on first launch (`~/.config/Proxyman/certificate/certs/ca.pem`), and the nixpkgs package makes its setup dialog say "Installed & Trusted" whatever the system trusts.
+The host definition adds a copy of the host's certificate (`systems/earth/proxyman.pem`) to `security.pki.certificateFiles`, because the file cannot be read through pure evaluation.
+
 **Modules with custom options** (`gtk.nix`, `jetbrains/`, `niri/options.nix`): Declare options under the `internal` namespace to avoid collisions with upstream (e.g., `options.internal.programs.gtk.bookmarks`).
 Values are set in user/host definitions.
 
