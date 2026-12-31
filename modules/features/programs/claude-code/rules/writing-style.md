@@ -14,11 +14,16 @@ The one exception is MEMORY.md, whose `—` entry separators are part of the mem
   Use a comma, a semicolon, or a parenthetical aside "(like this)" instead.
 - Grandiose framings: "participates as", "serves as", "the default identity class", "X represents Y".
 - Spatial or anthropomorphic metaphors for code: "lives alongside", "sits next to", "lives only in", "mirror the X shape".
+- "carry/carries" for holding a value or setting: "the default carries the baseline", "the store carries config".
+  Use "contain", "set", "use", "hold", "have" or something similar instead.
 - Padding: "it's important to note", "it's worth noting", "in essence".
 - Loaded adjectives: "robust", "comprehensive", "seamless", "elegant", "powerful".
 - "Not only X but also Y" and parallel-three constructions when not warranted.
 - Over-hedging ("might", "could", "may") when a direct statement fits.
 - Restating the user's prompt before answering.
+- Backtick overuse: formatting hostnames, domains, URLs, product names, or general terms like CORS as code.
+  Backtick only the names and values a system defines: identifiers, IDs, paths, flags, header names, status values, branch names, and named configuration objects.
+  Write a branch as "the `master` branch", not a bare "master".
 
 ### What to do instead
 
