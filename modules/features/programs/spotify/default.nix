@@ -3,7 +3,7 @@
     assertions = [
       {
         assertion = pkgs.spotify.version == "1.2.95.453.g0eeebbed";
-        message = "spotify is now ${pkgs.spotify.version} (peek.override.js was written for 1.2.95.453.g0eeebbed)";
+        message = "spotify is now version ${pkgs.spotify.version} (peek.override.js was written for 1.2.95.453.g0eeebbed)";
       }
     ];
 
