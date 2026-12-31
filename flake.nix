@@ -57,6 +57,9 @@
       flake = false;
     };
 
+    # https://github.com/NixOS/nix/issues/9980
+    vein.url = "https://github.com/luxus/vein/archive/refs/heads/main.tar.gz";
+
     vicinae.url = "github:vicinaehq/vicinae";
   };
 

@@ -20,6 +20,24 @@
         "type": "github"
       }
     },
+    "blood-nix": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_5"
+      },
+      "locked": {
+        "lastModified": 1798487003,
+        "narHash": "sha256-zuBX/aFezfgSDQpRUF3YdWRgBYsRZXVzIHp4RjVPvc0=",
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "rev": "39f16cf1e8253857508411dc90cf9fdd732ca3b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -409,6 +427,22 @@
     },
     "nixpkgs_5": {
       "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_6": {
+      "locked": {
         "lastModified": 1794042290,
         "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
         "owner": "NixOS",
@@ -516,6 +550,7 @@
         "preservation": "preservation",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix",
+        "vein": "vein",
         "vicinae": "vicinae",
         "wallpapers": "wallpapers"
       }
@@ -633,9 +668,29 @@
         "type": "github"
       }
     },
+    "vein": {
+      "inputs": {
+        "blood-nix": "blood-nix",
+        "nixpkgs": [
+          "vein",
+          "blood-nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798554286,
+        "narHash": "sha256-twSob4H5Ctuvl81HGv41P2Ys6+CYxJ+D5vvgs6upY0E=",
+        "type": "tarball",
+        "url": "https://github.com/luxus/vein/archive/refs/heads/main.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/luxus/vein/archive/refs/heads/main.tar.gz"
+      }
+    },
     "vicinae": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_6",
         "numen": "numen",
         "soulver-cpp": "soulver-cpp",
         "systems": "systems_2"

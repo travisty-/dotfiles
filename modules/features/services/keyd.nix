@@ -51,6 +51,7 @@
             k = "up";
             l = "right";
           };
+          "control+alt" = {};
         };
       };
     };

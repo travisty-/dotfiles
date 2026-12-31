@@ -198,6 +198,12 @@ The mapper runs under the user's systemd manager and ignores a failed `keyd bind
 It reloads `app.conf` only when the file's modification time changes, which a store path's never does, so a new rule needs `systemctl --user restart keyd-application-mapper`.
 Bindings change on window events only, so a keyd restart while a game has focus leaves the game with the overload until focus moves away and back.
 
+**Vein's shortcuts exist only in Path of Exile 2** (`programs/vein.nix`): [Vein](https://github.com/luxus/vein) registers a global hotkey on Hyprland only, and its `/dev/input` fallback sees no key here because keyd grabs the keyboard.
+The feature adds a section to keyd's `app.conf` that turns Ctrl+D, Ctrl+Alt+D, Ctrl+Alt+S and Ctrl+Space into F15 to F18 while the game's window (`steam-app-2694490`) has focus, and binds those keys in Niri to `vein trigger` commands; the Ctrl+Alt rules need the empty `control+alt` layer of the keyd feature, because `keyd bind` rejects a rule for a layer the daemon's configuration lacks.
+The binds are `programs.niri.settings` values, so a configuration that imports the feature needs the niri feature as well.
+The trigger fails without a running Vein, which is started by hand from the launcher.
+Vein's settings (`~/.config/vein`) and its trade site session (`~/.local/state/vein/credentials.json`) are persisted and in the restic backup.
+
 **`openrgb` leaves the SDK server out of boot** (`services/openrgb.nix`): the feature installs the GUI, its udev rules and the I2C kernel modules, and `systemctl start openrgb` starts the server by hand.
 OpenRGB probes all hardware on every run, and two instances that probe at the same moment can both segfault.
 The `disable-rgb` oneshot (`hardware/disable-rgb.nix`) is such an instance at boot, after resume, and on every switch (a switch starts `multi-user.target` again), and a crash there fails the switch.
@@ -460,13 +466,17 @@ Source bumps are a separate, deliberate step; neither `nix flake update` nor `nh
 
 ### Flake inputs
 
-Key dependencies: `nixpkgs` (unstable), `flake-parts`, `import-tree`, `home-manager`, `disko` (declarative disk layout), `git-hooks` (pre-commit framework), `treefmt-nix` (formatter multiplexer), `lanzaboote` (Secure Boot), `sops-nix` (secrets), `wallpapers` (non-flake), `vicinae` (launcher), `niri` (epireyn/niri-flake), `noctalia` (desktop shell), `llm-agents` (numtide/llm-agents.nix, for Claude Desktop), `preservation` (persistence on an ephemeral root).
+Key dependencies: `nixpkgs` (unstable), `flake-parts`, `import-tree`, `home-manager`, `disko` (declarative disk layout), `git-hooks` (pre-commit framework), `treefmt-nix` (formatter multiplexer), `lanzaboote` (Secure Boot), `sops-nix` (secrets), `wallpapers` (non-flake), `vicinae` (launcher), `niri` (epireyn/niri-flake), `noctalia` (desktop shell), `llm-agents` (numtide/llm-agents.nix, for Claude Desktop), `preservation` (persistence on an ephemeral root), `vein` (Path of Exile 2 price checker).
 
-**Binary-cache-backed inputs deliberately skip `inputs.nixpkgs.follows = "nixpkgs"`** (`niri`, `vicinae`, `noctalia`, `llm-agents`).
-Following our nixpkgs would override their pinned revision, change derivation hashes, and miss their hosted binary caches (`niri-epireyn.cachix.org`, `vicinae.cachix.org`, `noctalia.cachix.org`, `cache.numtide.com`), forcing local source compiles on every bump.
+**Binary-cache-backed inputs deliberately skip `inputs.nixpkgs.follows = "nixpkgs"`** (`niri`, `vicinae`, `noctalia`, `llm-agents`, `vein`).
+Following our nixpkgs would override their pinned revision, change derivation hashes, and miss their hosted binary caches (`niri-epireyn.cachix.org`, `vicinae.cachix.org`, `noctalia.cachix.org`, `cache.numtide.com`, `luxus.cachix.org`), forcing local source compiles on every bump.
 The closure-size cost of an extra nixpkgs revision is the deliberate tradeoff.
 `llm-agents` has a second reason: its flake evaluates all of its packages to filter them by platform, so a single package that needs a newer nixpkgs than ours would break `claude-desktop` as well.
 The other inputs (`bedrock-on-linux`, `disko`, `git-hooks`, `home-manager`, `lanzaboote`, `sops-nix`, `treefmt-nix`) follow safely because they ship Nix modules, build infrastructure, or derivations built entirely from nixpkgs rather than precompiled binaries; the hash divergence has no real cost.
+
+The URL of `vein` is a tarball of the `main` branch, because the repository uses SHA-256 commit ids, which Nix 2.35 cannot fetch as a `github:` or `git+https:` input ([NixOS/nix#9980](https://github.com/NixOS/nix/issues/9980)).
+A tarball lock holds a content hash and no commit, so the locked source cannot be downloaded again once `main` has moved; the feature lists the input in `home.extraDependencies` to keep it through garbage collection, and `just update vein` clears a `narHash` mismatch.
+An assertion in the feature fails once the default Nix of nixpkgs is 2.37, which locks `github:luxus/vein`.
 
 ## Other documentation
 

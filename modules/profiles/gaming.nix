@@ -5,6 +5,7 @@
       minecraft
       path-of-building
       pcsx2
+      vein
     ];
   };
 
@@ -14,6 +15,7 @@
       heroic
       lutris
       steam
+      vein
       xpadneo
     ];
   };
