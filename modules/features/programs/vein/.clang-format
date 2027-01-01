@@ -1,0 +1,14 @@
+BasedOnStyle: LLVM
+ColumnLimit: 120
+IndentWidth: 4
+TabWidth: 4
+UseTab: AlignWithSpaces
+
+AlignAfterOpenBracket: BlockIndent
+AlignArrayOfStructures: Left
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowShortBlocksOnASingleLine: Empty
+BinPackParameters: OnePerLine
+InsertBraces: true
+PenaltyBreakAssignment: 1000
+PenaltyReturnTypeOnItsOwnLine: 1000

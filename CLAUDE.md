@@ -184,9 +184,9 @@ The mapper passes each change to the daemon with `keyd bind`, which needs write 
 Members can bind a key to `command(...)`, which the daemon runs as root; the main user gains nothing by it, because `wheel` is a Nix trusted user here (`shared/settings.nix`), which Nix documents as equivalent to root access.
 The mapper reloads `app.conf` only when the file's modification time changes, which a store path's never does, so a new rule needs `systemctl --user restart keyd-application-mapper`.
 
-**Vein's shortcuts exist only in Path of Exile 2** (`programs/vein.nix`): [Vein](https://github.com/luxus/vein) registers a global hotkey on Hyprland only, and its `/dev/input` fallback sees no key here because keyd grabs the keyboard.
-The feature adds a section to keyd's `app.conf` that turns Ctrl+D, Ctrl+Alt+D, Ctrl+Alt+S and Ctrl+Space into F15 to F18 while the game's window (`steam-app-2694490`) has focus, and binds those keys in Niri to `vein trigger` commands; the Ctrl+Alt rules need the empty `control+alt` layer of the keyd feature, because `keyd bind` rejects a rule for a layer the daemon's configuration lacks.
-The binds are `programs.niri.settings` values, so a configuration that imports the feature needs the niri feature as well.
+**Vein's shortcuts exist only in Path of Exile 2** (`programs/vein/`): [Vein](https://github.com/luxus/vein) registers a global hotkey on Hyprland only, and its `/dev/input` fallback sees no key here because keyd grabs the keyboard.
+The feature runs a helper (`hotkeys.c`) as a user service, which registers Vein's four shortcuts with Niri through the `xx-hotkey-v1` protocol from the time the game's window (`steam_app_2694490`) gets focus until another window does (so also in Vein's overlay, a launcher or the overview over the game), and writes the trigger's name to Vein's socket when one fires; Niri swallows a registered shortcut, so the game never acts on it.
+The protocol's XML comes from the source of `programs.niri.package`, so a configuration that imports the feature needs the niri feature as well, and Niri denies a shortcut that its own configuration also binds.
 The trigger fails without a running Vein, which is started by hand from the launcher.
 Vein's settings (`~/.config/vein`) and its trade site session (`~/.local/state/vein/credentials.json`) are persisted and in the restic backup.
 
@@ -198,7 +198,7 @@ The `disable-rgb` oneshot (`hardware/disable-rgb.nix`) is such an instance at bo
 Proxyman generates the CA on first launch (`~/.config/Proxyman/certificate/certs/ca.pem`), and the nixpkgs package makes its setup dialog say "Installed & Trusted" whatever the system trusts.
 The host definition adds a copy of the host's certificate (`systems/earth/proxyman.pem`) to `security.pki.certificateFiles`, because the file cannot be read through pure evaluation.
 
-**Workarounds have an assertion that fails on purpose** (`shared/workarounds.nix`, `programs/spotify/default.nix`, `programs/claude-desktop.nix`, `programs/vein.nix`): each one tests the upstream state the workaround was written for, so evaluation stops with "X is now ..." after an update that moves past it.
+**Workarounds have an assertion that fails on purpose** (`shared/workarounds.nix`, `programs/spotify/default.nix`, `programs/claude-desktop.nix`, `programs/vein/default.nix`): each one tests the upstream state the workaround was written for, so evaluation stops with "X is now ..." after an update that moves past it.
 After such a failure, remove the workaround if upstream has the fix, or confirm it still applies before changing the assertion.
 
 **Modules with custom options** (`gtk.nix`, `jetbrains/`, `niri/options.nix`): Declare options under the `internal` namespace to avoid collisions with upstream (e.g., `options.internal.programs.gtk.bookmarks`).
