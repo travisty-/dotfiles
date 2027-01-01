@@ -30,7 +30,7 @@
 
       extraPackages = concatLists (attrValues (with pkgs; {
         formatters = [alejandra markdown-toc shfmt stylua];
-        languages = [bash-language-server lua-language-server nil nixd];
+        languages = [bash-language-server clang-tools lua-language-server nil nixd];
         linters = [deadnix rumdl shellcheck statix];
         system = [curl git lazygit];
         toolchain = [fd fzf gcc ripgrep tree-sitter];
